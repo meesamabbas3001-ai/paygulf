@@ -1,8 +1,39 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UAE VAT Calculator — PayGulf</title><meta name="description" content="Add or remove 5% UAE VAT. Simple Urdu explanation.">
-<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.7;color:#1a1a1a}a{color:#0b5cad}label{display:block;margin:12px 0 4px}input,select{width:100%;padding:10px;font-size:16px;box-sizing:border-box}button{margin-top:16px;padding:12px 24px;font-size:16px;background:#0b6e4f;color:#fff;border:0;border-radius:8px}#out{margin-top:16px;font-size:20px;font-weight:600}</style></head>
-<body><p><img src="logo.webp" alt="PayGulf logo" width="56" height="56" style="border-radius:12px"></p>
-<h1>UAE VAT Calculator</h1><p><strong>UAE VAT is 5%. Price with VAT = price x 1.05.</strong></p><label>Amount (AED)</label><input id="a" type="number"><label>Mode</label><select id="m"><option value="add">Add VAT</option><option value="remove">Remove VAT</option></select><button onclick="calc()">Calculate</button><div id="out"></div>
-<h2>Simple alfaaz mein</h2><p>UAE mein har cheez par 5% VAT lagta hai. Misal: AED 100 ki cheez VAT ke saath AED 105 ki padegi.</p><p><small>Last checked: 27 December 2026 · UAE Federal Tax Authority</small></p>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAE VAT Calculator — PayGulf</title><meta name="description" content="Add or remove 5% UAE VAT: price with VAT = price x 1.05, VAT inside a price = price x 5/105. Simple English with Urdu explanation.">
+<meta property="og:title" content="UAE VAT Calculator — PayGulf"><meta property="og:description" content="Add or remove 5% UAE VAT: price with VAT = price x 1.05, VAT inside a price = price x 5/105. Simple English with Urdu explanation."><meta property="og:type" content="website">
+<link rel="icon" href="logo.webp"><style>body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;max-width:820px;margin:0 auto;padding:24px 18px 48px;line-height:1.65;color:#17211d;background:#f7f8f7}
+a{color:#0b5c46}h1{font-size:30px;line-height:1.25;margin:8px 0}h2{font-size:21px;margin-top:32px}
+.card,.answer{background:#fff;border:1px solid #d9e0dc;border-radius:12px;padding:18px;margin:16px 0}
+.answer{border-left:5px solid #0b5c46;font-size:18px}
+label{display:block;margin:14px 0 4px;font-weight:600}input,select{width:100%;padding:11px;font-size:16px;box-sizing:border-box;border:1px solid #b9c6bf;border-radius:8px;background:#fff;color:#17211d}
+button{margin-top:18px;padding:12px 26px;font-size:16px;font-weight:600;background:#0b5c46;color:#fff;border:0;border-radius:8px;cursor:pointer}
+#out{margin-top:18px;font-size:21px;font-weight:700;color:#083f30}#detail{margin-top:6px;color:#4c5a54}
+table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid #d9e0dc;padding:9px 11px;text-align:left}th{background:#e3efe9}
+small,.src{color:#4c5a54}.nav{font-size:15px}.urdu{background:#fffdf4;border:1px solid #e7ddba;border-radius:12px;padding:6px 18px;margin:16px 0}
+@media(max-width:560px){h1{font-size:25px}table{font-size:14px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is everything in UAE charged 5% VAT?", "acceptedAnswer": {"@type": "Answer", "text": "No. The standard rate is 5%, but some supplies are zero-rated and some are exempt under the VAT law."}}, {"@type": "Question", "name": "How do I remove VAT from a UAE price?", "acceptedAnswer": {"@type": "Answer", "text": "Divide by 1.05. The VAT inside is the total multiplied by 5 and divided by 105."}}]}</script></head>
+<body>
+<p class="nav"><a href="index.html"><img src="logo.webp" alt="PayGulf logo" width="48" height="48" style="border-radius:10px;vertical-align:middle"></a>
+<strong>PayGulf</strong> · <a href="index.html">All calculators</a> · <a href="blog/index.html">Blog</a></p>
+<h1>UAE VAT Calculator</h1>
+<div class="answer"><strong>Direct answer:</strong> UAE VAT standard rate is <strong>5%</strong>. Price with VAT = price × 1.05. To find the VAT inside a price that already includes it: VAT = price × 5 ÷ 105. Some goods and services are zero-rated or exempt, so not everything carries 5%.</div>
+<div class="card"><h2 style="margin-top:0">Calculate</h2><label for="a">Amount (AED)</label><input id="a" type="number" min="0" step="any" placeholder="100"><label for="m">Mode</label><select id="m"><option value="add">Add VAT to this price</option><option value="remove">Remove VAT from this price</option></select>
+<button onclick="calc()">Calculate</button><div id="out"></div><div id="detail"></div></div>
+<h2>Formula</h2><p>Add VAT: net price × 1.05. Remove VAT: gross price ÷ 1.05, and the VAT part is gross × 5 ÷ 105. Businesses must register for VAT when taxable supplies pass AED 375,000 in 12 months; voluntary registration starts at AED 187,500.</p>
+<h2>Example</h2><p>AED 100 item plus VAT = <strong>AED 105</strong> (VAT AED 5). If a bill of AED 105 already includes VAT, the price without VAT is AED 100 and the VAT inside is AED 5 — not AED 5.25.</p>
+<h2>Quick table</h2><table><tr><th>Price without VAT</th><th>VAT 5%</th><th>Price with VAT</th></tr><tr><td>AED 50</td><td>2.50</td><td>52.50</td></tr><tr><td>AED 100</td><td>5</td><td>105</td></tr><tr><td>AED 1,000</td><td>50</td><td>1,050</td></tr><tr><td>AED 10,000</td><td>500</td><td>10,500</td></tr></table>
+<h2>Common questions</h2><h3>Is everything in UAE charged 5% VAT?</h3><p>No. The standard rate is 5%, but some supplies are zero-rated and some are exempt under the VAT law.</p><h3>How do I remove VAT from a UAE price?</h3><p>Divide by 1.05. The VAT inside is the total multiplied by 5 and divided by 105.</p>
+<div class="urdu"><h2>Simple alfaaz mein (Urdu)</h2><p>UAE mein VAT 5% hai. AED 100 ki cheez VAT ke saath AED 105 ki padegi. Agar qeemat mein VAT pehle se shamil ho to 1.05 se taqseem karein, asal qeemat mil jayegi.</p></div>
+<h2>Sources</h2><ul class="src"><li>UAE Federal Decree-Law No. 8 of 2017 on VAT, Articles 2, 3, 45 and 46; Federal Tax Authority registration guidance (tax.gov.ae).</li></ul>
+<p><small>Last checked: 27 December 2026. This calculator gives an estimate based on the law stated above. Your contract can promise more than the legal minimum. For a final amount, check with your employer or the labour authority.</small></p>
+<p>Related: <a href="uae-gratuity-calculator.html">UAE Gratuity</a> · <a href="zakat-calculator.html">Zakat</a> · <a href="saudi-gosi-calculator.html">Saudi GOSI</a></p>
 <p><a href="index.html">← PayGulf home</a> · <a href="blog/index.html">Blog</a></p>
-<script>function calc(){var a=+document.getElementById("a").value,m=document.getElementById("m").value;var r=m=="add"?a*1.05:a/1.05;document.getElementById("out").textContent="Amount: AED "+r.toLocaleString(undefined,{maximumFractionDigits:2})}</script></body></html>
+<script>
+function fmt(n){return n.toLocaleString(undefined,{maximumFractionDigits:2})}
+function val(id){return parseFloat(document.getElementById(id).value)||0}
+function show(main,detail){document.getElementById("out").textContent=main;document.getElementById("detail").textContent=detail||""}
+function calc(){var a=val("a"),m=document.getElementById("m").value;
+if(m==="add"){show("Price with VAT: AED "+fmt(a*1.05),"VAT amount: AED "+fmt(a*0.05)+". Price without VAT: AED "+fmt(a)+".")}
+else{show("Price without VAT: AED "+fmt(a/1.05),"VAT inside the price: AED "+fmt(a*5/105)+". Price with VAT: AED "+fmt(a)+".")}}
+</script></body></html>

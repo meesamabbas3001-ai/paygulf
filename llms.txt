@@ -1,0 +1,19 @@
+# PayGulf
+
+Free gratuity and salary calculators for workers in UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain, in simple English with Urdu explanation.
+
+## Calculators
+- [UAE Gratuity Calculator](uae-gratuity-calculator.html): 21 days basic salary per year for first 5 years, 30 days after. Resign or termination, same right.
+- [Saudi End of Service Calculator](saudi-end-of-service-calculator.html): Half month per year for first 5 years, one month after. Resignation share explained.
+- [Qatar Gratuity Calculator](qatar-gratuity-calculator.html): 21 days basic salary per year after 1 year of service.
+- [Kuwait Indemnity Calculator](kuwait-indemnity-calculator.html): 15 days wage per year, then one month. Resignation rules and 18-month cap.
+- [Oman Gratuity Calculator](oman-gratuity-calculator.html): One month basic salary per year, with the pre-2023 split.
+- [Bahrain Indemnity Calculator](bahrain-indemnity-calculator.html): Half month, then one month per year. Who pays since March 2024.
+- [UAE Leave Salary Calculator](uae-leave-salary-calculator.html): Leave taken at full wage; unused leave on basic salary.
+- [UAE Overtime Calculator](uae-overtime-calculator.html): Basic hourly wage +25% normal, +50% night and rest day.
+- [UAE VAT Calculator](uae-vat-calculator.html): Add or remove 5% VAT correctly.
+- [Saudi GOSI Calculator](saudi-gosi-calculator.html): Expats pay 0%. Saudi rates 9.75% and 10.75% explained.
+- [Zakat Calculator](zakat-calculator.html): 2.5% above nisab — 85g gold or 595g silver.
+
+## Blog
+- [Blog](blog/index.html): one common worker question answered in simple words every day.
