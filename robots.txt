@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://paygulf.vercel.app/sitemap.xml
