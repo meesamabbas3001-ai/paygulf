@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="UAE final settlement calculator: gratuity + unused leave pay + notice pay under Federal Decree-Law 33/2021. Free, simple English with Urdu explanation." />
+    <link rel="icon" href="data:," />
+    <title>UAE Final Settlement Calculator — Gratuity, Leave & Notice</title>
+    <link rel="canonical" href="https://paygulf.vercel.app/uae-final-settlement-calculator.html" />
+    <meta property="og:title" content="UAE Final Settlement Calculator — Gratuity, Leave & Notice" />
+    <meta property="og:description" content="UAE final settlement calculator: gratuity + unused leave pay + notice pay under Federal Decree-Law 33/2021. Free, simple English with Urdu explanation." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://paygulf.vercel.app/uae-final-settlement-calculator.html" />
+    <meta property="og:image" content="https://paygulf.vercel.app/logo.webp" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="UAE Final Settlement Calculator — Gratuity, Leave & Notice" />
+    <meta name="twitter:description" content="UAE final settlement calculator: gratuity + unused leave pay + notice pay under Federal Decree-Law 33/2021. Free, simple English with Urdu explanation." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is included in a UAE final settlement?", "acceptedAnswer": {"@type": "Answer", "text": "Unpaid salary up to your last working day, end-of-service gratuity after one year of service (Article 51), cash for unused annual leave on basic salary (Article 29), and notice pay if the notice period was not given or served (Article 43), minus lawful deductions. Everything must be paid within 14 days of the contract ending (Article 53 of Federal Decree-Law No. 33 of 2021)."}}, {"@type": "Question", "name": "Is unused leave paid on basic salary or full salary in the UAE?", "acceptedAnswer": {"@type": "Answer", "text": "Basic salary. When service ends, unused annual leave is paid in cash based on your basic salary (Article 29 and Cabinet Resolution No. 1 of 2022, Article 19). Unpaid salary days and notice pay use your full wage, allowances included."}}, {"@type": "Question", "name": "How is notice pay calculated in the UAE?", "acceptedAnswer": {"@type": "Answer", "text": "Your contract notice period is between 30 and 90 days (Article 43). If the employer ends the contract without letting you serve the full notice, the employer pays your full wage for the notice days not served. If you leave without serving your notice, you owe the same amount to the employer."}}, {"@type": "Question", "name": "Do I get gratuity in my final settlement if I resign?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you completed at least one year of continuous service. Since 2 February 2022 the Article 51 formula is the same whether you resign or the employer ends the contract: 21 days of basic salary per year for the first five years and 30 days per year after that, capped at two years' wage."}}, {"@type": "Question", "name": "When must the final settlement be paid in the UAE?", "acceptedAnswer": {"@type": "Answer", "text": "Within 14 days of the date the contract ends (Article 53). If it does not arrive, you can complain to the Ministry of Human Resources and Emiratisation (MOHRE)."}}]}</script>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f6f5;
+        --surface: #ffffff;
+        --surface-2: #eef2f0;
+        --ink: #17211d;
+        --ink-2: #4c5a54;
+        --ink-3: #75837c;
+        --line: #d9e0dc;
+        --line-strong: #b9c6bf;
+        --green: #0b5c46;
+        --green-deep: #083f30;
+        --green-ink: #ffffff;
+        --green-soft: #e3efe9;
+        --gold: #b08a2e;
+        --red: #a83226;
+        --red-soft: #f9e9e6;
+        --amber: #8a5d00;
+        --amber-soft: #faf0d7;
+        --focus: #0b5c46;
+        --shadow: 0 1px 2px rgba(16, 35, 28, 0.06), 0 8px 24px rgba(16, 35, 28, 0.05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101613;
+          --surface: #182019;
+          --surface-2: #1e2921;
+          --ink: #e8efea;
+          --ink-2: #aebcb3;
+          --ink-3: #84948a;
+          --line: #2b382f;
+          --line-strong: #41534a;
+          --green: #2e9e78;
+          --green-deep: #0d3327;
+          --green-soft: #1c332a;
+          --gold: #d3ab4e;
+          --red: #e08a7d;
+          --red-soft: #38211d;
+          --amber: #e3b959;
+          --amber-soft: #372d14;
+          --focus: #4cc39c;
+          --shadow: none;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, select, summary, input { min-height: 2.75rem; font: inherit; }
+      a { color: var(--green); text-underline-offset: 2px; }
+      @media (prefers-color-scheme: dark) { a { color: #5fc7a4; } }
+      :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+      .topbar { background: var(--green-deep); color: #fff; }
+      .topbar-inner {
+        max-width: 1120px; margin: 0 auto; padding: 0.65rem 1.25rem;
+        display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; align-items: baseline;
+        font-size: 0.82rem;
+      }
+      .topbar .brand { font-weight: 700; letter-spacing: 0.02em; font-size: 0.95rem; }
+      .topbar .brand span { color: #d3ab4e; }
+      .topbar .law { color: #c4d8cf; }
+
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 4rem; }
+
+      header.page { padding: 2.4rem 0 1.6rem; max-width: 760px; }
+      h1 { font-size: clamp(1.75rem, 4.5vw, 2.6rem); line-height: 1.15; margin: 0 0 0.7rem; letter-spacing: -0.015em; font-weight: 700; }
+      header.page p { margin: 0; color: var(--ink-2); font-size: 1.05rem; }
+      .meta-line { margin-top: 1rem; font-size: 0.85rem; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
+      .meta-line strong { color: var(--ink-2); font-weight: 600; }
+
+      .calc {
+        display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 1.25rem; align-items: start;
+      }
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 10px; box-shadow: var(--shadow);
+      }
+      .card-pad { padding: 1.5rem; }
+      .card h2 { font-size: 1.05rem; margin: 0 0 1.1rem; font-weight: 700; }
+
+      .segmented {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+        border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden;
+        margin-bottom: 1.3rem;
+      }
+      .segmented button {
+        border: 0; background: var(--surface); color: var(--ink-2);
+        padding: 0.6rem 0.5rem; cursor: pointer; font-weight: 600; font-size: 0.92rem;
+      }
+      .segmented button + button { border-left: 1px solid var(--line-strong); }
+      .segmented button[aria-pressed="true"] { background: var(--green); color: #fff; }
+
+      .field { margin-bottom: 1.15rem; }
+      .field label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 0.35rem; }
+      .field .hint { font-size: 0.83rem; color: var(--ink-3); margin-top: 0.3rem; }
+      .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .input-wrap { position: relative; }
+      .input-wrap .prefix {
+        position: absolute; left: 0.8rem; top: 50%; transform: translateY(-50%);
+        font-size: 0.85rem; font-weight: 600; color: var(--ink-3); pointer-events: none;
+      }
+      input[type="number"], input[type="date"], select {
+        width: 100%; padding: 0.65rem 0.8rem;
+        border: 1px solid var(--line-strong); border-radius: 8px;
+        background: var(--surface); color: var(--ink); font-size: 1rem;
+      }
+      input[type="number"] { font-family: "IBM Plex Mono", monospace; }
+      .input-wrap input { padding-left: 3.4rem; }
+      input[type="range"] { width: 100%; accent-color: var(--green); margin: 0.55rem 0 0; min-height: 2rem; }
+      .range-scale { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--ink-3); font-family: "IBM Plex Mono", monospace; }
+      .error {
+        display: none; background: var(--red-soft); color: var(--red);
+        border: 1px solid currentColor; border-radius: 8px;
+        padding: 0.7rem 0.9rem; font-size: 0.9rem; margin-bottom: 1.1rem;
+      }
+      .error.show { display: block; }
+
+      /* Result panel */
+      .result { background: var(--green-deep); color: #fff; border-color: var(--green-deep); position: sticky; top: 1rem; }
+      .result .card-pad { padding: 1.6rem; }
+      .result .label { font-size: 0.85rem; color: #b9d2c6; margin: 0 0 0.25rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+      .result .amount {
+        font-family: "IBM Plex Mono", monospace; font-weight: 600;
+        font-size: clamp(2rem, 5.5vw, 2.9rem); line-height: 1.1; margin: 0;
+        letter-spacing: -0.02em; word-break: break-word;
+      }
+      .result .amount .cur { font-size: 0.45em; color: #d3ab4e; font-weight: 600; vertical-align: 0.55em; margin-right: 0.35rem; letter-spacing: 0.05em; }
+      .badge {
+        display: inline-block; margin-top: 0.8rem; padding: 0.22rem 0.65rem;
+        border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+        background: rgba(255,255,255,0.12); color: #dcebe3; border: 1px solid rgba(255,255,255,0.25);
+      }
+      .badge.warn { background: #4a3a10; color: #f3d98b; border-color: #7a6120; }
+      .result-rows { margin: 1.4rem 0 0; border-top: 1px solid rgba(255,255,255,0.18); }
+      .result-rows div {
+        display: flex; justify-content: space-between; gap: 1rem;
+        padding: 0.6rem 0; border-bottom: 1px solid rgba(255,255,255,0.12);
+        font-size: 0.92rem;
+      }
+      .result-rows dt { color: #b9d2c6; }
+      .result-rows dd { margin: 0; font-family: "IBM Plex Mono", monospace; font-weight: 500; text-align: right; }
+      .result .note { font-size: 0.85rem; color: #b9d2c6; margin: 1rem 0 0; }
+      .copy-btn {
+        margin-top: 1.2rem; width: 100%; cursor: pointer;
+        background: #fff; color: var(--green-deep); border: 0; border-radius: 8px;
+        font-weight: 700; padding: 0.7rem 1rem;
+      }
+      .copy-btn:active { transform: translateY(1px); }
+
+      section.block { margin-top: 3rem; max-width: 820px; }
+      section.block h2 { font-size: 1.45rem; margin: 0 0 0.6rem; letter-spacing: -0.01em; }
+      section.block > p { color: var(--ink-2); margin: 0 0 1rem; }
+      section.block h3 { font-size: 1.05rem; margin: 1.6rem 0 0.4rem; }
+      section.block p { margin: 0 0 0.8rem; }
+
+      .formula {
+        background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--green);
+        border-radius: 6px; padding: 1rem 1.2rem; margin: 1rem 0;
+        font-family: "IBM Plex Mono", monospace; font-size: 0.92rem; line-height: 1.9;
+        overflow-x: auto; white-space: nowrap;
+      }
+      ol.steps { padding-left: 1.4rem; margin: 0.5rem 0 1rem; }
+      ol.steps li { margin-bottom: 0.55rem; }
+      ol.steps .mono, .mono { font-family: "IBM Plex Mono", monospace; font-size: 0.94em; }
+
+      .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); margin: 1rem 0; }
+      table { border-collapse: collapse; width: 100%; font-size: 0.94rem; min-width: 480px; }
+      caption { text-align: left; padding: 0.85rem 1rem 0.4rem; font-weight: 700; }
+      th, td { padding: 0.65rem 1rem; text-align: left; border-top: 1px solid var(--line); vertical-align: top; }
+      thead th { border-top: 0; color: var(--ink-2); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+      td.num, th.num { text-align: right; font-family: "IBM Plex Mono", monospace; }
+      tbody tr:last-child td { border-bottom: 0; }
+      tr.total td { font-weight: 700; background: var(--green-soft); }
+
+      .callout {
+        border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+        padding: 1.1rem 1.25rem; margin: 1rem 0;
+      }
+      .callout.amber { background: var(--amber-soft); border-color: var(--gold); }
+      .callout p { margin: 0; }
+      .callout p + p { margin-top: 0.5rem; }
+
+      details {
+        border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+        margin-bottom: 0.6rem; padding: 0 1.25rem;
+      }
+      summary {
+        cursor: pointer; font-weight: 600; padding: 0.9rem 0; list-style: none;
+        display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      }
+      summary::-webkit-details-marker { display: none; }
+      summary::after { content: "+"; font-size: 1.25rem; color: var(--green); font-weight: 400; flex: none; }
+      details[open] summary::after { content: "–"; }
+      details .answer { padding-bottom: 1.1rem; color: var(--ink-2); }
+      details .answer p { margin: 0 0 0.6rem; }
+
+      footer {
+        margin-top: 3.5rem; border-top: 1px solid var(--line); padding-top: 1.4rem;
+        font-size: 0.87rem; color: var(--ink-3); max-width: 820px;
+      }
+      footer p { margin: 0 0 0.6rem; }
+      footer ul { margin: 0.3rem 0 0.8rem; padding-left: 1.2rem; }
+      footer li { margin-bottom: 0.25rem; }
+
+
+      .topbar nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; margin-left: auto; }
+      .topbar nav a { color: #dcebe3; text-decoration: none; font-weight: 600; }
+      .topbar nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+      .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 1.2rem; }
+      .result-actions .copy-btn { margin-top: 0; }
+      .pdf-btn {
+        cursor: pointer; background: transparent; color: #fff;
+        border: 1px solid rgba(255,255,255,0.55); border-radius: 8px;
+        font-weight: 700; padding: 0.7rem 0.5rem;
+      }
+      .pdf-btn:active { transform: translateY(1px); }
+      .copy-btn:disabled, .pdf-btn:disabled { opacity: 0.55; cursor: default; }
+
+      ul.urdu-points { padding-left: 1.3rem; margin: 0.5rem 0 1rem; }
+      ul.urdu-points li { margin-bottom: 0.5rem; }
+
+      table.salary-table { min-width: 0; }
+      table.salary-table td { white-space: nowrap; }
+      @media (max-width: 560px) {
+        table.salary-table thead { display: none; }
+        table.salary-table, table.salary-table tbody,
+        table.salary-table tr, table.salary-table td { display: block; width: 100%; }
+        table.salary-table tr { padding: 0.55rem 0; border-top: 1px solid var(--line); }
+        table.salary-table tbody tr:first-child { border-top: 0; }
+        table.salary-table td {
+          display: flex; justify-content: space-between; gap: 1rem;
+          border-top: 0; padding: 0.28rem 1rem; text-align: right;
+        }
+        table.salary-table td::before {
+          content: attr(data-label); color: var(--ink-2);
+          font-family: "IBM Plex Sans", sans-serif; text-align: left;
+        }
+        table.salary-table td:first-child { font-weight: 700; font-size: 1rem; }
+      }
+
+      @media (max-width: 860px) {
+        .calc { grid-template-columns: 1fr; }
+        .result { position: static; }
+        header.page { padding-top: 1.6rem; }
+        .card-pad, .result .card-pad { padding: 1.2rem; }
+      }
+      @media (max-width: 480px) {
+        .field-row { grid-template-columns: 1fr; gap: 0; }
+        table { min-width: 0; font-size: 0.88rem; }
+        th, td { padding: 0.55rem 0.6rem; }
+        .examples th:nth-child(3), .examples td:nth-child(3) { display: none; }
+        .formula { white-space: normal; }
+      }
+      @media print {
+        .topbar, .result-actions, input[type="range"], .range-scale { display: none; }
+        body { background: #fff; }
+        .result { background: #fff; color: #000; border: 1px solid #999; }
+        .result .label, .result-rows dt, .result .note { color: #333; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar"><div class="topbar-inner">
+      <span class="brand">Pay<span>Gulf</span></span>
+      <span class="law">UAE Labour Law · Federal Decree-Law No. 33 of 2021, Articles 29, 43, 51, 53</span>
+      <nav aria-label="On this page"><a href="#calculator">Calculator</a><a href="#urdu">Urdu guide</a><a href="#faq">Questions</a></nav>
+    </div></div>
+    <div class="wrap">
+      <header class="page">
+        <h1>UAE Final Settlement Calculator</h1>
+        <p>Your final settlement is everything your employer owes you when the job ends: <strong>gratuity + unused leave pay + notice pay + unpaid salary days</strong>, minus lawful deductions. Enter your figures — each part follows the UAE Labour Law article shown beside it.</p>
+        <div class="meta-line"><span><strong>Applies to:</strong> full-time private-sector employees (mainland &amp; most free zones)</span><span><strong>Last checked:</strong> 1 January 2027</span></div>
+      </header>
+      <div class="calc" id="calculator">
+        <form class="card card-pad" id="calc-form" novalidate>
+          <h2>Your details</h2>
+          <div class="error" id="form-error" role="alert"></div>
+          <div class="field"><label for="basic">Last monthly basic salary</label>
+            <div class="input-wrap"><span class="prefix">AED</span><input type="number" id="basic" inputmode="decimal" min="0" step="any" value="5000" /></div>
+            <p class="hint">Basic salary only, as in your contract. Gratuity and unused leave are paid on basic salary.</p></div>
+          <div class="field"><label for="full">Last monthly full wage (basic + allowances)</label>
+            <div class="input-wrap"><span class="prefix">AED</span><input type="number" id="full" inputmode="decimal" min="0" step="any" value="8000" /></div>
+            <p class="hint">Unpaid salary days and notice pay use the full wage.</p></div>
+          <div class="field-row">
+            <div class="field"><label for="years">Years of service</label><input type="number" id="years" inputmode="numeric" min="0" max="60" step="1" value="4" /></div>
+            <div class="field"><label for="months">Plus months</label><input type="number" id="months" inputmode="numeric" min="0" max="11" step="1" value="0" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="leave">Unused annual leave days</label><input type="number" id="leave" inputmode="numeric" min="0" step="any" value="10" /></div>
+            <div class="field"><label for="unpaid-days">Salary days worked, not yet paid</label><input type="number" id="unpaid-days" inputmode="numeric" min="0" step="any" value="0" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="notice-days">Notice days not served</label><input type="number" id="notice-days" inputmode="numeric" min="0" max="90" step="any" value="0" />
+            <p class="hint">Contract notice is 30–90 days (Article 43). Leave 0 if notice was fully served.</p></div>
+            <div class="field"><label for="notice-who">Who skipped the notice?</label>
+              <select id="notice-who"><option value="employer">Employer did not give it</option><option value="worker">I did not serve it</option></select></div>
+          </div>
+          <div class="field" style="margin-bottom:0"><label for="deductions">Lawful deductions you owe (loans etc.)</label>
+            <div class="input-wrap"><span class="prefix">AED</span><input type="number" id="deductions" inputmode="decimal" min="0" step="any" value="0" /></div></div>
+        </form>
+        <div class="card result" aria-live="polite"><div class="card-pad">
+          <p class="label">Your final settlement</p>
+          <p class="amount"><span class="cur">AED</span><span id="amount">0.00</span></p>
+          <span class="badge" id="eligibility">—</span>
+          <dl class="result-rows">
+            <div><dt>Gratuity (Article 51)</dt><dd id="r-gratuity">—</dd></div>
+            <div><dt>Unused leave pay (Article 29)</dt><dd id="r-leave">—</dd></div>
+            <div><dt>Unpaid salary days</dt><dd id="r-unpaid">—</dd></div>
+            <div><dt>Notice pay (Article 43)</dt><dd id="r-notice">—</dd></div>
+            <div><dt>Deductions</dt><dd id="r-ded">—</dd></div>
+          </dl>
+          <p class="note" id="result-note"></p>
+          <button type="button" class="copy-btn" id="copy">Copy summary</button>
+        </div></div>
+      </div>
+
+      <section class="block" id="urdu" lang="ur-Latn">
+        <h2>Urdu mein samjhein — final settlement ka hisab</h2>
+        <p>Naukri khatam honay par company jo aakhri paisa deti hai, usay <strong>final settlement</strong> kehte hain. Is mein chaar hisay ho sakte hain:</p>
+        <ul class="urdu-points">
+          <li><strong>Gratuity:</strong> 1 saal se zyada kaam ho to pehle 5 saal har saal 21 din, us ke baad har saal 30 din ki <strong>basic salary</strong>. Resign karein ya company nikale, hisab ek hi hai.</li>
+          <li><strong>Bachi hui chuttian:</strong> jo annual leave istemal nahi hui, us ke paisay basic salary par milte hain.</li>
+          <li><strong>Notice pay:</strong> contract mein notice 30 se 90 din hota hai. Company notice na de to poori tankhwah (allowances samait) ke hisab se notice ke dinon ke paisay degi. Aap notice poora na karein to utna paisa aap ko dena hoga.</li>
+          <li><strong>Baqi tankhwah:</strong> aakhri dinon ki tankhwah jo abhi nahi mili, woh bhi isi mein shamil hai.</li>
+        </ul>
+        <p><strong>Misal:</strong> basic AED 5,000, full wage AED 8,000, service 4 saal, 10 chuttian bachi hon. Gratuity = 84 din × (5,000 ÷ 30) = AED 14,000. Chuttian = 10 × 166.67 = AED 1,667. Kul settlement = <strong>AED 15,667</strong> (notice aur baqi tankhwah 0 hon to).</p>
+        <p>Company ko ye paisa contract khatam honay ke <strong>14 din ke andar</strong> dena hota hai. Na mile to MOHRE mein shikayat kar sakte hain.</p>
+      </section>
+
+      <section class="block">
+        <h2>How the UAE final settlement is calculated</h2>
+        <div class="formula">
+          Gratuity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (basic ÷ 30) × [21 × years (first 5) + 30 × years (after 5)], max 2 years' wage<br />
+          Unused leave&nbsp;&nbsp;= (basic ÷ 30) × unused leave days<br />
+          Notice pay&nbsp;&nbsp;&nbsp;&nbsp;= (full wage ÷ 30) × notice days not served<br />
+          Final settlement = gratuity + leave + notice + unpaid salary − lawful deductions
+        </div>
+        <ol class="steps">
+          <li><strong>Gratuity (Article 51).</strong> After one year of continuous service: 21 days of basic salary per year for the first five years, 30 days per year after that, part years pro rata, total capped at two years' wage. Only the <a href="uae-gratuity-calculator.html">UAE Gratuity Calculator</a> figure, nothing added.</li>
+          <li><strong>Unused leave (Article 29).</strong> Leave days you earned but did not take are paid in cash on basic salary when service ends. See the <a href="uae-leave-salary-calculator.html">UAE Leave Salary Calculator</a>.</li>
+          <li><strong>Notice pay (Article 43).</strong> Notice is 30–90 days as agreed in the contract, paid at full wage. The side that does not give or serve it pays the other side the wage for the part not served.</li>
+          <li><strong>Payment (Article 53).</strong> The employer must pay all wages and entitlements within 14 days of the contract ending. Amounts you legally owe may be deducted.</li>
+        </ol>
+        <div class="table-scroll"><table class="examples">
+          <caption>Worked example — basic AED 5,000, full wage AED 8,000, 4 years, 10 leave days, notice served</caption>
+          <thead><tr><th>Part</th><th>Calculation</th><th class="num">Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Gratuity</td><td>84 days × AED 166.67</td><td class="num">AED 14,000</td></tr>
+            <tr><td>Unused leave</td><td>10 days × AED 166.67</td><td class="num">AED 1,667</td></tr>
+            <tr><td>Notice pay</td><td>Notice fully served</td><td class="num">AED 0</td></tr>
+            <tr class="total"><td>Final settlement</td><td></td><td class="num">AED 15,667</td></tr>
+          </tbody></table></div>
+        <div class="callout amber"><p><strong>Different rules apply in some places.</strong> DIFC and ADGM run their own employment laws and savings schemes, and domestic workers fall under a separate law. If those apply to you, this figure will not match.</p></div>
+      </section>
+
+      <section class="block" id="faq"><h2>Common questions</h2>
+        <details>
+          <summary>What is included in a UAE final settlement?</summary>
+          <div class="answer"><p>Unpaid salary up to your last working day, end-of-service gratuity after one year of service (Article 51), cash for unused annual leave on basic salary (Article 29), and notice pay if the notice period was not given or served (Article 43), minus lawful deductions. Everything must be paid within 14 days of the contract ending (Article 53 of Federal Decree-Law No. 33 of 2021).</p></div>
+        </details>
+        <details>
+          <summary>Is unused leave paid on basic salary or full salary in the UAE?</summary>
+          <div class="answer"><p>Basic salary. When service ends, unused annual leave is paid in cash based on your basic salary (Article 29 and Cabinet Resolution No. 1 of 2022, Article 19). Unpaid salary days and notice pay use your full wage, allowances included.</p></div>
+        </details>
+        <details>
+          <summary>How is notice pay calculated in the UAE?</summary>
+          <div class="answer"><p>Your contract notice period is between 30 and 90 days (Article 43). If the employer ends the contract without letting you serve the full notice, the employer pays your full wage for the notice days not served. If you leave without serving your notice, you owe the same amount to the employer.</p></div>
+        </details>
+        <details>
+          <summary>Do I get gratuity in my final settlement if I resign?</summary>
+          <div class="answer"><p>Yes, if you completed at least one year of continuous service. Since 2 February 2022 the Article 51 formula is the same whether you resign or the employer ends the contract: 21 days of basic salary per year for the first five years and 30 days per year after that, capped at two years' wage.</p></div>
+        </details>
+        <details>
+          <summary>When must the final settlement be paid in the UAE?</summary>
+          <div class="answer"><p>Within 14 days of the date the contract ends (Article 53). If it does not arrive, you can complain to the Ministry of Human Resources and Emiratisation (MOHRE).</p></div>
+        </details>
+      </section>
+      <section class="block"><h2>Related calculators</h2>
+        <p><a href="uae-gratuity-calculator.html">UAE Gratuity Calculator</a> · <a href="uae-leave-salary-calculator.html">UAE Leave Salary Calculator</a> · <a href="uae-overtime-calculator.html">UAE Overtime Calculator</a> · <a href="saudi-final-settlement-calculator.html">Saudi Final Settlement Calculator</a> · <a href="blog/index.html">PayGulf Blog</a></p>
+      </section>
+      <footer>
+        <p><strong>About this calculator.</strong> It adds the parts of a UAE final settlement under Federal Decree-Law No. 33 of 2021: gratuity (Article 51), unused leave on basic salary (Article 29), notice pay at full wage (Article 43) and unpaid salary days, minus deductions you enter. Estimate only — not legal advice and not a MOHRE service.</p>
+        <p><strong>Sources</strong></p>
+        <ul>
+          <li>Federal Decree-Law No. 33 of 2021, Articles 29, 43, 51 and 53 (MOHRE); Cabinet Resolution No. 1 of 2022, Article 19 (unused leave on basic salary).</li>
+          <li><a href="https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/terminating-employment-contracts" target="_blank" rel="noopener">Terminating employment contracts</a> — The Official Platform of the UAE Government (u.ae).</li>
+        </ul>
+        <p>Last checked 1 January 2027. Confirm your figure with your employer or MOHRE before relying on it.</p>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        var lastSummary = "";
+        function fmt(n){return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+        function num(id){var v=parseFloat($(id).value);return isNaN(v)||v<0?0:v;}
+        function gratuityFor(basic,years){
+          if(years<1||basic<=0)return 0;
+          var days=21*Math.min(years,5)+30*Math.max(years-5,0);
+          return Math.min(days*basic/30,24*basic);
+        }
+        function calculate(){
+          var basic=num("basic"),full=num("full");
+          var years=num("years")+Math.min(num("months"),11)/12;
+          var err=$("form-error");
+          if(basic<=0){err.textContent="Enter your monthly basic salary in AED.";err.className="error show";return;}
+          err.textContent="";err.className="error";
+          if(full<basic)full=basic;
+          var gratuity=gratuityFor(basic,years);
+          var leavePay=basic/30*num("leave");
+          var unpaidPay=full/30*num("unpaid-days");
+          var noticePay=full/30*num("notice-days");
+          if($("notice-who").value==="worker")noticePay=-noticePay;
+          var ded=num("deductions");
+          var total=gratuity+leavePay+unpaidPay+noticePay-ded;
+          $("amount").textContent=fmt(total);
+          $("r-gratuity").textContent="AED "+fmt(gratuity);
+          $("r-leave").textContent="AED "+fmt(leavePay);
+          $("r-unpaid").textContent="AED "+fmt(unpaidPay);
+          $("r-notice").textContent=(noticePay<0?"− AED ":"AED ")+fmt(Math.abs(noticePay));
+          $("r-ded").textContent="− AED "+fmt(ded);
+          var badge=$("eligibility");
+          if(years<1){badge.textContent="No gratuity yet — under 1 year of service";badge.className="badge warn";}
+          else{badge.textContent="Gratuity included (Article 51)";badge.className="badge";}
+          $("result-note").textContent="Payable within 14 days of the contract ending (Article 53). Gratuity and leave use basic salary; notice and unpaid days use full wage.";
+          lastSummary="UAE final settlement (Federal Decree-Law No. 33 of 2021)\nBasic salary: AED "+fmt(basic)+" | Full wage: AED "+fmt(full)+"\nService: "+years.toFixed(2)+" years\nGratuity (Art. 51): AED "+fmt(gratuity)+"\nUnused leave (Art. 29): AED "+fmt(leavePay)+"\nUnpaid salary days: AED "+fmt(unpaidPay)+"\nNotice pay (Art. 43): AED "+fmt(noticePay)+"\nDeductions: AED "+fmt(ded)+"\nFinal settlement: AED "+fmt(total)+"\nEstimate only — confirm with your employer or MOHRE.";
+        }
+        ["basic","full","years","months","leave","unpaid-days","notice-days","notice-who","deductions"].forEach(function(id){
+          $(id).addEventListener("input",calculate);$(id).addEventListener("change",calculate);
+        });
+        $("copy").addEventListener("click",function(){
+          if(!lastSummary)return;var btn=$("copy");
+          function done(){btn.textContent="Copied";setTimeout(function(){btn.textContent="Copy summary";},2000);}
+          if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastSummary).then(done,function(){});}
+        });
+        calculate();
+      })();
+    </script>
+  </body>
+</html>

@@ -5,6 +5,8 @@ Free gratuity and salary calculators for workers in UAE, Saudi Arabia, Qatar, Ku
 ## Calculators
 - [UAE Gratuity Calculator](https://paygulf.vercel.app/uae-gratuity-calculator.html): 21 days basic salary per year for first 5 years, 30 days after. Resign or termination, same right.
 - [Saudi End of Service Calculator](https://paygulf.vercel.app/saudi-end-of-service-calculator.html): Half month per year for first 5 years, one month after. Resignation share explained.
+- [UAE Final Settlement Calculator](https://paygulf.vercel.app/uae-final-settlement-calculator.html): Gratuity + unused leave pay on basic salary + notice pay at full wage; paid within 14 days (Articles 29, 43, 51, 53).
+- [Saudi Final Settlement Calculator](https://paygulf.vercel.app/saudi-final-settlement-calculator.html): End-of-service award + unused leave + notice compensation on full wage (Articles 75-76, 84-85, 111).
 - [Qatar Gratuity Calculator](https://paygulf.vercel.app/qatar-gratuity-calculator.html): 21 days basic salary per year after 1 year of service.
 - [Kuwait Indemnity Calculator](https://paygulf.vercel.app/kuwait-indemnity-calculator.html): 15 days wage per year, then one month. Resignation rules and 18-month cap.
 - [Oman Gratuity Calculator](https://paygulf.vercel.app/oman-gratuity-calculator.html): One month basic salary per year, with the pre-2023 split.
